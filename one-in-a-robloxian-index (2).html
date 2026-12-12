@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <title>One In A Robloxian</title>
+  <style>
+    :root{--bg:#0b1020;--panel:#151d32;--panel2:#1c2741;--text:#f4f7ff;--muted:#aab5cc;--accent:#8b5cf6;--line:rgba(255,255,255,.10)}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--text);background:radial-gradient(circle at 12% 0%,rgba(139,92,246,.20),transparent 30rem),radial-gradient(circle at 100% 20%,rgba(56,189,248,.12),transparent 28rem),var(--bg);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    button,input{font:inherit}button{cursor:pointer}.wrap{width:min(1100px,calc(100% - 32px));margin:auto}
+    header{border-bottom:1px solid var(--line);background:rgba(11,16,32,.88);position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}
+    .nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:900;letter-spacing:-.5px;font-size:1.08rem}.brand span{color:#b69cff}
+    .nav-links{display:flex;flex-wrap:wrap;gap:8px}.nav-links button{color:var(--muted);background:transparent;border:0;padding:9px 11px;border-radius:10px}.nav-links button:hover,.nav-links button.active{color:white;background:var(--panel2)}
+    main{padding:42px 0 64px}.hero{text-align:center;padding:35px 12px}.eyebrow{display:inline-block;padding:7px 12px;border:1px solid rgba(182,156,255,.35);color:#d3c4ff;background:rgba(139,92,246,.12);border-radius:999px;font-size:.82rem;font-weight:700}
+    h1{font-size:clamp(2.35rem,8vw,4.7rem);line-height:1.02;letter-spacing:-2px;margin:20px 0 14px}h1 span{color:#b69cff}.subtitle{color:var(--muted);max-width:650px;margin:0 auto;line-height:1.65}
+    .section-title{margin:30px 0 15px;font-size:1.35rem}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:linear-gradient(145deg,rgba(28,39,65,.96),rgba(21,29,50,.96));border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 14px 40px rgba(0,0,0,.18)}
+    .card h2{margin:0 0 8px;font-size:1.35rem}.card p{color:var(--muted);line-height:1.55;margin:0 0 18px}.tag{color:#cbbaff;font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.8px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:12px;padding:11px 16px;color:white;background:linear-gradient(100deg,#7c3aed,#5b7cfa);font-weight:800}.btn.secondary{background:var(--panel2);border:1px solid var(--line)}.btn:disabled{opacity:.5;cursor:not-allowed}
+    .feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}.feature{border:1px solid var(--line);background:rgba(21,29,50,.72);padding:16px;border-radius:15px}.feature strong{display:block;margin-bottom:5px}.feature span{color:var(--muted);font-size:.9rem}
+    .page{display:none}.page.active{display:block}.notice{margin-top:18px;border:1px solid rgba(56,189,248,.25);background:rgba(56,189,248,.08);color:#c9efff;padding:14px 16px;border-radius:13px;line-height:1.5}
+    .game-panel{max-width:760px;margin:22px auto 0;background:linear-gradient(145deg,rgba(28,39,65,.98),rgba(21,29,50,.98));border:1px solid var(--line);border-radius:20px;padding:22px}
+    .game-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.92rem}.score{color:#d7c8ff;font-weight:800}
+    .progress{height:8px;background:#0b1020;border-radius:99px;overflow:hidden;margin:16px 0 22px}.progress>div{height:100%;width:0;background:linear-gradient(90deg,#8b5cf6,#38bdf8);transition:width .2s}
+    .question-title{font-size:clamp(1.35rem,4vw,2rem);margin:0 0 18px}.answer-row{display:flex;gap:9px}.answer-row input{min-width:0;flex:1;background:#0d1426;border:1px solid var(--line);border-radius:12px;padding:13px 14px;color:white;outline:none}.answer-row input:focus{border-color:#9c7cff}
+    .feedback{display:none;margin-top:15px;padding:13px 15px;border-radius:12px;line-height:1.5}.feedback.show{display:block}.feedback.good{background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.3);color:#bbf7d0}.feedback.bad{background:rgba(248,113,113,.10);border:1px solid rgba(248,113,113,.3);color:#fecaca}
+    .answer-list{margin-top:18px;border-top:1px solid var(--line);padding-top:15px}.answer-list h3{font-size:1rem;margin:0 0 10px}.answer-chip{display:inline-block;margin:4px 5px 0 0;padding:6px 9px;border-radius:8px;background:var(--panel2);font-size:.84rem;color:#dce4f7}
+    .tier-note{color:var(--muted);font-size:.88rem;line-height:1.6;margin-top:16px}.hidden{display:none!important}.finish{text-align:center;padding:18px 0}.finish-score{font-size:2.8rem;font-weight:900;color:#cbbaff;margin:8px 0}
+    .question-list{display:grid;gap:10px;margin-top:16px}.question{padding:14px 15px;background:var(--panel);border:1px solid var(--line);border-radius:13px}.question strong{display:block}.question small{color:var(--muted);display:block;margin-top:4px}
+    footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;padding:24px 12px;font-size:.88rem}
+    @media(max-width:700px){.nav{align-items:flex-start;flex-direction:column;padding:14px 0}.nav-links{width:100%;gap:4px}.nav-links button{padding:8px 9px;font-size:.88rem}main{padding-top:24px}.cards,.feature-grid{grid-template-columns:1fr}.answer-row{flex-direction:column}.answer-row .btn{width:100%}.game-panel{padding:17px}}
+  </style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <div class="brand">ONE IN A <span>ROBLOXIAN</span></div>
+  <nav class="nav-links" aria-label="Main navigation">
+    <button class="active" data-page="home">Home</button><button data-page="daily">Daily Challenge</button><button data-page="unlimited">Unlimited Mode</button><button data-page="leaderboard">Leaderboard</button>
+  </nav>
+</div></header>
+<main class="wrap">
+  <section id="home" class="page active">
+    <div class="hero"><div class="eyebrow">ROBLOX TRIVIA • TEST YOUR KNOWLEDGE</div><h1>ONE IN A<br><span>ROBLOXIAN</span></h1><p class="subtitle">How rare is your Roblox knowledge? Take on daily questions, find rare answers and earn points.</p></div>
+    <h2 class="section-title">Choose your game mode</h2>
+    <div class="cards">
+      <article class="card"><div class="tag">New questions every day</div><h2>Daily Challenge</h2><p>Answer seven Roblox trivia questions. Each answer has a rarity tier and a points value.</p><button class="btn" data-go="daily">Explore Daily Challenge</button></article>
+      <article class="card"><div class="tag">Play whenever you want</div><h2>Unlimited Mode</h2><p>Play the Adopt Me question set now. More Roblox game categories can be added later.</p><button class="btn" data-go="unlimited">Play Unlimited Mode</button></article>
+    </div>
+    <div class="feature-grid"><div class="feature"><strong>Rarity points</strong><span>Harder-to-find answers earn more points.</span></div><div class="feature"><strong>Score as you play</strong><span>Correct answers award points immediately.</span></div><div class="feature"><strong>More games later</strong><span>BGSI is planned for a future update.</span></div></div>
+  </section>
+
+  <section id="daily" class="page">
+    <div class="eyebrow">DAILY CHALLENGE</div><h1 style="font-size:clamp(2rem,6vw,3.2rem)">Daily Challenge</h1>
+    <p class="subtitle" style="margin:0">The seven-question daily challenge is planned. Its answer bank and shared daily leaderboard will be added in a later update.</p>
+    <div class="notice">Daily points: Common 10 • Uncommon 20 • Rare 40 • Epic 60 • Legendary 80 • Mythical 100. Maximum possible score for seven 100-point answers: 700.</div>
+  </section>
+
+  <section id="unlimited" class="page">
+    <div class="eyebrow">UNLIMITED MODE</div><h1 style="font-size:clamp(2rem,6vw,3.2rem)">Choose a category</h1>
+    <div class="cards">
+      <article class="card"><div class="tag">Playable now</div><h2>Adopt Me!</h2><p>Seven questions. Submit answers one at a time and see your points immediately.</p><button class="btn" id="startGame">Start Adopt Me</button></article>
+      <article class="card"><div class="tag">Future update</div><h2>Bubble Gum Simulator INFINITY</h2><p>BGSI will be added to Unlimited Mode later.</p><button class="btn secondary" disabled>Coming later</button></article>
+    </div>
+    <div id="game" class="game-panel hidden">
+      <div id="playArea">
+        <div class="game-top"><span id="questionCount">Question 1 of 7</span><span class="score">Score: <span id="score">0</span></span></div>
+        <div class="progress"><div id="progressBar"></div></div>
+        <h2 class="question-title" id="prompt"></h2>
+        <form id="answerForm" class="answer-row">
+          <input id="answerInput" type="text" autocomplete="off" placeholder="Type an answer..." aria-label="Your answer" required>
+          <button class="btn" type="submit">Submit answer</button>
+        </form>
+        <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+        <div class="answer-list"><h3>Answers you've found</h3><div id="foundAnswers"><span class="tier-note">Your correct answers will appear here.</span></div></div>
+        <p class="tier-note">Points: Common +20 • Uncommon +40 • Rare +60 • Ultra-Rare +80 • Legendary +100. Each listed answer can score once per playthrough.</p>
+        <button id="nextQuestion" class="btn hidden" style="margin-top:16px">Next question</button>
+      </div>
+      <div id="finishArea" class="finish hidden"><div class="eyebrow">CATEGORY COMPLETE</div><h2>You've finished Adopt Me!</h2><div class="finish-score" id="finalScore">0</div><p class="subtitle">Total points earned in this playthrough.</p><button class="btn" id="playAgain" style="margin-top:18px">Play again</button></div>
+    </div>
+  </section>
+
+  <section id="leaderboard" class="page"><div class="eyebrow">LEADERBOARD</div><h1 style="font-size:clamp(2rem,6vw,3.2rem)">Daily leaderboard</h1><p class="subtitle" style="margin:0">Online accounts and shared scores are not connected yet. A secure backend is needed before scores can be saved and shared between players.</p><div class="notice">This version tracks your Adopt Me score in the current playthrough only. It does not yet save scores online.</div></section>
+</main>
+<footer>One In A Robloxian • Unofficial Roblox fan-made trivia</footer>
+<script>
+const pages=document.querySelectorAll('.page');
+const navButtons=document.querySelectorAll('[data-page]');
+function showPage(id){pages.forEach(p=>p.classList.toggle('active',p.id===id));navButtons.forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
+navButtons.forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.go)));
+
+const tiers=[
+  {name:'Common',points:20},{name:'Uncommon',points:40},{name:'Rare',points:60},{name:'Ultra-Rare',points:80},{name:'Legendary',points:100}
+];
+// The tiers below are the custom trivia tiers supplied by the site owner, not the pets' in-game rarity.
+const questions=[
+ {prompt:"Name a Pet That's Blue!",answers:{
+  "Common":["Blue Dog","Frost Dragon","Frost Fury","Diamond Dragon","Diamond Unicorn","Diamond Griffin","Blue Butterfly","Diamond Butterfly"],
+  "Uncommon":["Shiver Wolf","Sub-zero Scorpion","Blue Cat","Yeti","Diamond Amazon","Diamond Ladbug","Diamond Hummingbird","Diamond King Penguin","Diamond Mahi Mahi","Parakeet","Diamond Hamster","Angler fish","Narwhal","Blue Jay"],
+  "Rare":["Blue Betta Fish","Bluebottle fly","Blue Whale","Snow Owl","Fleur De Ice","Shark"],
+  "Ultra-Rare":["Feesh","Nautilus","Winged Horse","Frostbite Cub","Frostbite Bear","Stingray","Spaceship"],
+  "Legendary":["Boo hoo","Ice moth dragon"]
+ }},
+ {prompt:"Name a Pet From the Safari Egg!",answers:{
+  "Common":["Giraffe","Elephant"],"Uncommon":["Flamingo","Hyena"],"Rare":["Meerkat"],"Ultra-Rare":["Lion"],"Legendary":["Wild Boar"]
+ }},
+ {prompt:"Name a Pet From Halloween 2022!",answers:{
+  "Common":["Lava Dragon","Undead Jousting Horse","Zombie Wolf","Mule","Slug"],
+  "Uncommon":["Lava Wolf","Chimera","Chickatrice"],"Rare":["Basilisk","Evil Chickatrice"],"Ultra-Rare":["Ghost Wolf"],"Legendary":["Evil Basilisk"]
+ }},
+ {prompt:"Name a Pet From Any Lunar New Year Event!",answers:{
+  "Common":["Rat","Golden Rat","Ox","Metal Ox","Lunar Tiger","Haetae","Prism Snake","Nebula Snake"],
+  "Uncommon":["Lunar Ox","Black Moon Bear","White Lunar Tiger","Guardian Lion","Amani Rabbit","Midnight Dragon","Blossom Snake"],
+  "Rare":["Panda","Lunar Moon Bear","Water Rabbit","Winged Tiger","Rainbow Dragon","Gilded Snake"],
+  "Ultra-Rare":["Lunar Gold Tiger","Dancing Dragon","Water Moon Bear","Rice Cake Rabbit"],"Legendary":["Moon Rabbit","Fanghorn Tortoise"]
+ }},
+ {prompt:"Name Something in the 2023 Advent Calendar!",answers:{
+  "Common":["Gingerbread","XP Potion","Gingerbread Mouse"],
+  "Uncommon":["Candy Camper","Marshmallow Friend","Star Throwing Disc","Winter Lantern"],
+  "Rare":["Candy Cane Cake","Christmas Boots","Snowflake Cookie","Waffle Wagon"],
+  "Ultra-Rare":["Wreath Necklace","Hot Cocoa Hat","Gingerbread Wings","Poinsettia Hairclip"],
+  "Legendary":["Ornament Balloon","Hot Cocoa Stroller","XMAS Carousel Propeller"]
+ }},
+ {prompt:"Name a Pet From the Fossil Egg!",answers:{
+  "Common":["T-Rex","Dodo","Glyptodon"],"Uncommon":["Stegosaurus","Triceratops"],
+  "Rare":["Ground Sloth","Tazmanian Tiger","Pterodactyl"],"Ultra-Rare":["Sabertooth Tiger","Wooly Mamoth"],
+  "Legendary":["Dilophasaurus","Deinonychus"]
+ }},
+ {prompt:"Name a Building in Adopt Me!",answers:{
+  "Common":["Nursery","School","Hospital","Pizza Place","Ice Cream Shop","Coffee Shop"],
+  "Uncommon":["Pet Store","Baby Story","Vehicle Shop"],"Rare":["Grocery Store","The Best Shop Ever","Salon"],
+  "Ultra-Rare":["Pet Wear Shop"],"Legendary":["Trading License Building"]
+ }}
+];
+let questionIndex=0,score=0,found=new Set(),locked=false;
+const $=id=>document.getElementById(id);
+function normalize(s){return s.toLocaleLowerCase().trim().replace(/[^a-z0-9]/g,'');}
+function startGame(){questionIndex=0;score=0;found=new Set();locked=false;$('game').classList.remove('hidden');$('playArea').classList.remove('hidden');$('finishArea').classList.add('hidden');renderQuestion();$('game').scrollIntoView({behavior:'smooth',block:'start'});}
+function renderQuestion(){locked=false;const q=questions[questionIndex];$('questionCount').textContent=`Question ${questionIndex+1} of ${questions.length}`;$('score').textContent=score;$('progressBar').style.width=`${(questionIndex/questions.length)*100}%`;$('prompt').textContent=q.prompt;$('answerInput').value='';$('answerInput').disabled=false;$('answerForm').querySelector('button').disabled=false;$('feedback').className='feedback';$('feedback').textContent='';$('nextQuestion').classList.add('hidden');renderFound();$('answerInput').focus();}
+function renderFound(){const list=$('foundAnswers');if(found.size===0){list.innerHTML='<span class="tier-note">Your correct answers will appear here.</span>';return;}list.innerHTML='';for(const item of found){const chip=document.createElement('span');chip.className='answer-chip';chip.textContent=item;list.appendChild(chip);}}
+function submitAnswer(e){e.preventDefault();if(locked)return;const raw=$('answerInput').value.trim();if(!raw)return;const q=questions[questionIndex];let match=null;for(const tier of tiers){const candidate=q.answers[tier.name]||[];const answer=candidate.find(a=>normalize(a)===normalize(raw));if(answer){match={answer,tier};break;}}
+const feedback=$('feedback');if(!match){feedback.className='feedback show bad';feedback.textContent='That answer is not on this question’s answer list. Try another answer.';return;}
+if(found.has(match.answer)){feedback.className='feedback show bad';feedback.textContent='You already found that answer. Try a different one.';return;}
+found.add(match.answer);score+=match.tier.points;$('score').textContent=score;feedback.className='feedback show good';feedback.textContent=`Correct! ${match.answer} is ${match.tier.name}. You earned +${match.tier.points} points. Your score is now ${score}.`;$('answerInput').value='';renderFound();}
+function nextQuestion(){if(questionIndex<questions.length-1){questionIndex++;renderQuestion();}else{finishGame();}}
+function finishGame(){$('playArea').classList.add('hidden');$('finishArea').classList.remove('hidden');$('progressBar').style.width='100%';$('finalScore').textContent=score;}
+$('startGame').addEventListener('click',startGame);$('answerForm').addEventListener('submit',submitAnswer);$('nextQuestion').addEventListener('click',nextQuestion);$('playAgain').addEventListener('click',startGame);
+</script>
+</body>
+</html>
